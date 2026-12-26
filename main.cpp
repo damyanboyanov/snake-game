@@ -14,8 +14,36 @@
 */
 
 #include <iostream>
+using namespace std;
+const int MIN_MAP_SIZE = 5;
+const int MAX_MAP_SIZE = 15;
+const int IGNORED_FAILED_INPUTS = 100;
 
-int main() {
-	std::cout << "Snake Game\n";
+
+//Tazi funkciq pita potrebitelq za razmer na kartata i go pita dokato poluchi validen razmer- ne e bukva ili e v slojeniq diapazon.
+int ReadMapSize()
+{
+	int size = 0;
+	cout << "Enter map size-" << "Min-" << MIN_MAP_SIZE << ",Max-" << MAX_MAP_SIZE << endl;
+	cin >> size;
+	while (cin.fail() || size < MIN_MAP_SIZE || size > MAX_MAP_SIZE)
+	{
+		cin.clear();
+		cin.ignore(IGNORED_FAILED_INPUTS, '\n');
+		cout << "Invalid size" << endl;
+		cin >> size;
+	}
+
+	return size;
+
+}
+
+
+int main() 
+{
+	cout << "Snake Game\n";
+
+	int map_size = ReadMapSize();
+
 	return 0;
 }
