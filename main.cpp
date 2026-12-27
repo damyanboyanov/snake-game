@@ -18,8 +18,8 @@ using namespace std;
 const int MIN_MAP_SIZE = 5;
 const int MAX_MAP_SIZE = 15;
 const int IGNORED_FAILED_INPUTS = 100;
-
 const char WALL = '#';
+const char POLE = ' ';
 
 //Tazi funkciq pita potrebitelq za razmer na kartata i go pita dokato poluchi validen razmer- ne e bukva ili e v slojeniq diapazon.
 int ReadMapSize()
@@ -40,11 +40,16 @@ int ReadMapSize()
 }
 
 void DrawMap(int map_size){
-
-
-	for (int row = 0;row < map_size;row++){
+	for (int row = 0;row < map_size;++row)
+	{
 		for (int col = 0; col < map_size; col++){
-			cout << WALL;
+			if(row == 0 || row == map_size - 1|| col == 0 || col == map_size - 1){
+				cout << WALL;
+			}
+			else{
+				cout << POLE;
+			}
+			
 		}
 		cout << endl;
 	}
