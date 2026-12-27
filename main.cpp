@@ -19,6 +19,7 @@ const int MIN_MAP_SIZE = 5;
 const int MAX_MAP_SIZE = 15;
 const int IGNORED_FAILED_INPUTS = 100;
 
+const char WALL = '#';
 
 //Tazi funkciq pita potrebitelq za razmer na kartata i go pita dokato poluchi validen razmer- ne e bukva ili e v slojeniq diapazon.
 int ReadMapSize()
@@ -38,12 +39,24 @@ int ReadMapSize()
 
 }
 
+void DrawMap(int map_size){
+
+
+	for (int row = 0;row < map_size;row++){
+		for (int col = 0; col < map_size; col++){
+			cout << WALL;
+		}
+		cout << endl;
+	}
+}
+
 
 int main() 
 {
 	cout << "Snake Game\n";
 
 	int map_size = ReadMapSize();
+	DrawMap(map_size);
 
 	return 0;
 }
