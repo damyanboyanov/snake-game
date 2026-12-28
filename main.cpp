@@ -20,6 +20,7 @@ const int MAX_MAP_SIZE = 15;
 const int IGNORED_FAILED_INPUTS = 100;
 const char WALL = '#';
 const char POLE = ' ';
+const char HEAD = '@';
 
 //Tazi funkciq pita potrebitelq za razmer na kartata i go pita dokato poluchi validen razmer- ne e bukva ili e v slojeniq diapazon.
 int ReadMapSize()
@@ -39,12 +40,16 @@ int ReadMapSize()
 
 }
 
-void DrawMap(int map_size){
+//Tazi funkciq chertae kartata i zmiqta
+void DrawMap(int map_size, int head_row, int head_col){
 	for (int row = 0;row < map_size;++row)
 	{
 		for (int col = 0; col < map_size; col++){
 			if(row == 0 || row == map_size - 1|| col == 0 || col == map_size - 1){
 				cout << WALL;
+			}
+			else if(row == head_row && col == head_col){
+				cout << HEAD;
 			}
 			else{
 				cout << POLE;
@@ -59,9 +64,13 @@ void DrawMap(int map_size){
 int main() 
 {
 	cout << "Snake Game\n";
-
+	int head_row = 0;
+	int head_col = 0;
 	int map_size = ReadMapSize();
-	DrawMap(map_size);
+
+	head_col = (map_size - 1) / 2;
+	head_row = (map_size - 1) / 2;
+	DrawMap(map_size,head_row,head_col);
 
 	return 0;
 }
