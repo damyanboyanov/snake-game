@@ -14,6 +14,10 @@
 */
 
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+
 using namespace std;
 const int MIN_MAP_SIZE = 5;
 const int MAX_MAP_SIZE = 15;
@@ -67,9 +71,11 @@ int main()
 	int head_row = 0;
 	int head_col = 0;
 	int map_size = ReadMapSize();
+	srand(time(0));
 
-	head_col = (map_size - 1) / 2;
-	head_row = (map_size - 1) / 2;
+	
+	head_col = rand() % (map_size - 2) + 1;
+	head_row = rand() % (map_size - 2) + 1;
 	DrawMap(map_size,head_row,head_col);
 
 	return 0;
